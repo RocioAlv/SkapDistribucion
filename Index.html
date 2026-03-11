@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<title>SKAP - Personal de Distribución</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#F5F6FB;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+width:420px;
+box-shadow:0 6px 18px rgba(0,0,0,0.1);
+}
+
+h1{
+text-align:center;
+color:#5F70B0;
+}
+
+label{
+font-weight:bold;
+color:#5F70B0;
+}
+
+select{
+width:100%;
+padding:10px;
+margin-top:5px;
+margin-bottom:15px;
+border:1px solid #A2AEDB;
+border-radius:6px;
+}
+
+.box{
+background:#A2AEDB;
+padding:10px;
+border-radius:6px;
+margin-bottom:10px;
+}
+
+.trainingTitle{
+background:#5F70B0;
+color:white;
+padding:8px;
+border-radius:6px;
+margin-top:15px;
+}
+
+.trainingBox{
+border:2px solid #A2AEDB;
+padding:12px;
+border-radius:6px;
+min-height:70px;
+margin-top:8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>SKAP - PERSONAL DE DISTRIBUCIÓN</h1>
+
+<label>DNI</label>
+
+<select id="dni" onchange="buscar()">
+<option value="">Seleccionar DNI</option>
+</select>
+
+<label>Colaborador</label>
+<div class="box" id="nombre">-</div>
+
+<label>Nivel</label>
+<div class="box" id="nivel">-</div>
+
+<label>% SKAP</label>
+<div class="box" id="porcentaje">-</div>
+
+<div class="trainingTitle">Estado de capacitaciones</div>
+
+<div class="trainingBox" id="capacitaciones">-</div>
+
+</div>
+
+<script>
+
+const sheetURL = https://docs.google.com/spreadsheets/d/e/2PACX-1vQBJSws4U5q5AG0DMC9kUN2bY5rOy00jFTXapYA2VIOZSzdz8yDZco8uiUKGyibjQpqw5rHiWhh1tMy/pub?output=csv;
+
+let datos = {};
+
+fetch(sheetURL)
+.then(response => response.text())
+.then(data => {
+
+let filas = data.split("\n");
+
+for(let i=1;i<filas.length;i++){
+
+let columnas = filas[i].split(",");
+
+let dni = columnas[0];
+
+datos[dni]={
+nombre: columnas[1],
+nivel: columnas[2],
+porcentaje: columnas[3],
+capacitaciones: columnas[4]
+}
+
+let option = document.createElement("option");
+option.value = dni;
+option.text = dni;
+
+document.getElementById("dni").appendChild(option);
+
+}
+
+});
+
+function buscar(){
+
+let dni = document.getElementById("dni").value;
+
+if(!dni) return;
+
+document.getElementById("nombre").innerText = datos[dni].nombre;
+document.getElementById("nivel").innerText = datos[dni].nivel;
+document.getElementById("porcentaje").innerText = datos[dni].porcentaje;
+document.getElementById("capacitaciones").innerText = datos[dni].capacitaciones;
+
+}
+
+</script>
+
+</body>
+</html>
